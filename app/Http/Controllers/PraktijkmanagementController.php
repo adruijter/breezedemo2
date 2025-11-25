@@ -64,4 +64,11 @@ class PraktijkmanagementController extends Controller
     {
         //
     }
+
+    public function manageUserroles()
+    {
+        return view('praktijkmanagement.userroles', [
+            'title' => 'Gebruikersrollen'
+        ]);
+    }
 }

@@ -32,6 +32,10 @@ Route::get('/praktijkmanagement', [PraktijkmanagementController::class, 'index']
     ->name('praktijkmanagement.index')
     ->middleware(['auth', 'role:praktijkmanagement']);
 
+Route::get('/praktijkmanagement/userroles', [PraktijkmanagementController::class, 'manageUserroles'])
+    ->name('praktijkmanagement.userroles')
+    ->middleware(['auth', 'role:praktijkmanagement']);
+
 Route::get('/tandarts', [TandartsController::class, 'index'])
     ->name('tandarts.index')
     ->middleware(['auth', 'role:tandarts']);
