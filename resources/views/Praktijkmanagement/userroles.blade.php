@@ -15,6 +15,7 @@
         <div class="col-md-8">
 
         
+        
             <h2 class="my-3">{{ $title }}</h2>
 
             @if (session('success'))
