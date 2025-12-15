@@ -49,6 +49,11 @@ Route::get('/praktijkmanagement/{id}', [PraktijkmanagementController::class, 'sh
     ->name('praktijkmanagement.show')
     ->middleware(['auth', 'role:praktijkmanagement']);
 
+Route::put('/praktijkmanagement/{id}', [praktijkmanagementController::class, 'update'])
+    ->name('praktijkmanagement.update')
+    ->middleware(['auth', 'role:praktijkmanagement']);
+
+# Tandarts
 Route::get('/tandarts', [TandartsController::class, 'index'])
     ->name('tandarts.index')
     ->middleware(['auth', 'role:tandarts']);

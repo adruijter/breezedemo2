@@ -51,7 +51,30 @@ class User extends Authenticatable
     public function sp_GetAllUsers($user_Id)
     {
         $result = DB::select('CALL sp_GetAllUsers(:id)', ['id' => $user_Id]);
+        return $result;
+    }
+
+    public function sp_GetUserById($user_Id)
+    {
+        $result = DB::selectOne('CALL sp_GetUserById(:id)', ['id' => $user_Id]);
 
         return $result;
+    }
+
+    public function sp_GetAllUserroles()
+    {
+        $result = DB::select('CALL Sp_GetAllUserroles()');
+        return $result;
+    }
+
+    public function sp_UpdateUser($id, $name, $email, $rolename)
+    {
+        // dd($id, $name, $email, $rolename);
+        $result = DB::selectOne('CALL Sp_UpdateUser(:id, :name, :email, :rolename)', [
+            'id' => $id,
+            'name' => $name,
+            'email' => $email,
+            'rolename' => $rolename
+        ]);
     }
 }
