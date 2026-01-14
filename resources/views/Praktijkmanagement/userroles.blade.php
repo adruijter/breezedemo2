@@ -12,9 +12,7 @@
                 <div class="p-6 text-gray-900">
                     
     <div class="container d-flex justify-content-center">
-        <div class="col-md-8">
-
-        
+        <div class="col-md-10">        
         
             <h2 class="my-3">{{ $title }}</h2>
 
@@ -33,7 +31,7 @@
             @endif
 
              <div class="my-3 d-flex gap-3">   
-                {{-- <a href="{{ route('praktijkmanagement.create') }}" class="btn btn-primary btn-sm">Nieuw allergeen</a> --}}
+                {{-- <a href="{{ route('praktijkmanagement.create') }}" class="btn btn-primary btn-sm">Nieuwe User</a> --}}
                 {{-- <a href="{{ route('welcome') }}" class="btn btn-secondary btn-sm me-auto">Terug</a> --}}
             </div>
 

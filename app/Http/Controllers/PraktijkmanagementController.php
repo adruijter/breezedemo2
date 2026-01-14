@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use App\Models\User;
+use Symfony\Polyfill\Intl\Idn\Idn;
 
 class PraktijkmanagementController extends Controller
 {
@@ -102,15 +104,28 @@ class PraktijkmanagementController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(string $userId)
     {
-        //
+
+        $result = $this->userModel->sp_DeleteUser($userId);
+
+        if ($result > 0) {
+            return redirect()->route('praktijkmanagement.userroles')
+                             ->with('success', 'User is succesvol verwijdert');
+        }
+
+        return redirect()->route('praktijkmanagement.userroles')
+                             ->with('error', 'User is niet verwijdert');
     }
 
     public function manageUserroles()
     {
-        $users = $this->userModel->sp_GetAllUsers(auth()->user()->id);
+        // Het Id dat we meegeven wordt niet meegenomen in de select. Alle andere gebruikers wel.
+        $users = $this->userModel->sp_GetAllUsers(Auth::id());
 
+        // var_dump($users);
+
+        // De return waarde voor de view
         return view('Praktijkmanagement.userroles', [
             'title' => 'Gebruikersrollen',
             'users' => $users

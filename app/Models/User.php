@@ -77,4 +77,14 @@ class User extends Authenticatable
             'rolename' => $rolename
         ]);
     }
+
+    public function sp_DeleteUser($userId)
+    
+    {
+        $result = DB::selectOne('CALL sp_DeleteUser(:userId)', [
+            'userId' => $userId
+        ]);
+
+        return $result->affected;
+    }
 }
