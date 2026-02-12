@@ -52,4 +52,8 @@ class PraktijkmanagementControllerTest extends TestCase
         $this->assertEquals('Gebruikersrollen', $data['title']);
         $this->assertEquals($fakeUsers, $data['users']);
     }
+
+    
+
+
 }

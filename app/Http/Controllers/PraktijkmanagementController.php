@@ -17,6 +17,22 @@ class PraktijkmanagementController extends Controller
         // $this->userModel = new User();
         $this->userModel = $userModel;
     }
+
+    public function manageUserroles()
+    {
+        // Het Id dat we meegeven wordt niet meegenomen in de select. Alle andere gebruikers wel.
+        $users = $this->userModel->sp_GetAllUsers(Auth::id());
+ 
+        //  var_dump($users);
+
+        // De return waarde voor de view
+        return view('Praktijkmanagement.userroles', [
+            'title' => 'Gebruikersrollen',
+            'users' => $users
+        ]);
+    }
+
+    
     /**
      * Display a listing of the resource.
      */
@@ -118,17 +134,4 @@ class PraktijkmanagementController extends Controller
                              ->with('error', 'User is niet verwijdert');
     }
 
-    public function manageUserroles()
-    {
-        // Het Id dat we meegeven wordt niet meegenomen in de select. Alle andere gebruikers wel.
-        $users = $this->userModel->sp_GetAllUsers(Auth::id());
-
-        // var_dump($users);
-
-        // De return waarde voor de view
-        return view('Praktijkmanagement.userroles', [
-            'title' => 'Gebruikersrollen',
-            'users' => $users
-        ]);
-    }
 }
