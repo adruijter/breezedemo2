@@ -36,14 +36,25 @@
             </div>
 
         
-            <table class="table table-striped table-bordered align-middle shadow-sm">
+            <table class="table table-striped table-bordered align-middle shadow-sm table-fixed">
+                <colgroup>
+                    <col style="width: 18%;">  {{-- Naam --}}
+                    <col style="width: 30%;">  {{-- Email --}}
+                    <col style="width: 18%;">  {{-- Gebruikersrol --}}
+                    <col style="width: 13%;">  {{-- Verwijder --}}
+                    <col style="width: 11%;">  {{-- Wijzig --}}
+                    <col style="width: 10%;">  {{-- Details --}}
+                </colgroup>
+
                 <thead>
-                    <th>Naam</th>
-                    <th>Email</th>
-                    <th>Gebruikersrol</th>
-                    <th class="text-center">Verwijder</th>
-                    <th class="text-center">Wijzig</th>
-                    <th class="text-center">Details</th>
+                    <tr>
+                        <th>Naam</th>
+                        <th>Email</th>
+                        <th>Gebruikersrol</th>
+                        <th class="text-center">Verwijder</th>
+                        <th class="text-center">Wijzig</th>
+                        <th class="text-center">Details</th>
+                    </tr>
                 </thead>
                 <tbody>
                     @forelse ($users as $user) 
@@ -52,7 +63,7 @@
                             <td>{{ $user->email }} </td>
                             <td>{{ $user->rolename }} </td>
                         <td class="text-center">
-                                <form action="{{ route('praktijkmanagement.destroy', $user->Id) }}" method="POST" 
+                                <form action="{{ route('praktijkmanagement.destroy', $user->id) }}" method="POST" 
                                     onsubmit="return confirm('Weet je zeker dat je deze user wilt verwijderen?');">
                                     @csrf
                                     @method('DELETE')
@@ -61,14 +72,14 @@
                             </td>
                          
                             <td class="text-center">
-                                <form action="{{ route('praktijkmanagement.edit', $user->Id) }}" method="POST">
+                                <form action="{{ route('praktijkmanagement.edit', $user->id) }}" method="POST">
                                     @csrf
-                                    @method('GET')
+                                    @method('POST')
                                     <button type="submit" class="btn btn-success btn-sm">Wijzig</button>
                                 </form>
                             </td> 
                             <td class="text-center">
-                                <form action="{{ route('praktijkmanagement.show', $user->Id) }}" method="POST">
+                                <form action="{{ route('praktijkmanagement.show', $user->id) }}" method="POST">
                                     @csrf
                                     @method('GET')
                                     <button type="submit" class="btn btn-warning btn-sm">Details</button>
@@ -82,7 +93,10 @@
                     @endforelse  
                 </tbody>
             </table>
-
+            <div class="d-flex justify-content-end mt-4">
+                {{ $users->links() }}
+            </div>
+            {{-- @dump(get_class($users))  --}}
         </div>
     </div>
 

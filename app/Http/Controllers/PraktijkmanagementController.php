@@ -18,10 +18,10 @@ class PraktijkmanagementController extends Controller
         $this->userModel = $userModel;
     }
 
-    public function manageUserroles()
+    public function manageUserroles(Request $request)
     {
         // Het Id dat we meegeven wordt niet meegenomen in de select. Alle andere gebruikers wel.
-        $users = $this->userModel->sp_GetAllUsers(Auth::id());
+        $users = $this->userModel->sp_GetAllUsersPaged($request, Auth::id());
  
         //  var_dump($users);
 
